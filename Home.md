@@ -1,0 +1,1 @@
+Welcome to the react-starter-kit wiki!
