@@ -33,13 +33,25 @@ As you can see from the above statements, pages are segmented into separate dire
 │   └── /routes/                    # Page/screen components along with the routing information
 |   |   └── <component>             # Directory containing other files related to the component
 |   |   |   ├── index.js            # Exports the route and action for a component
-|   |   |   ├── <Component.scss>    # Contains the layout of the component
-|   |   |   └── <Component.js>      # Contains style information for the component
+|   |   |   ├── <Component.js>      # Contains the layout of the component
+|   |   |   └── <Component.scss>      # Contains style information for the component
 ```
 
 
 So, lets create a directory called `hello` to store our new code.
 
 ```bash
+$ cd src/routes
 $ mkdir hello
+$ cd hello
+$ touch index.js Hello.js Hello.scss
 ```
+
+Now, we have the following directory structure in `src/routes`.
+
+└── /src/
+│   └── /routes/
+|   |   └── hello
+|   |   |   ├── index.js
+|   |   |   ├── Hello.js
+|   |   |   └── Hello.scss
