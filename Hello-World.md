@@ -1,0 +1,45 @@
+If you aren't familiar with React, or have little experience with node.js, creating a simple **Hello, World** from the [React starter kit](https://github.com/kriasoft/react-starter-kit) can be daunting. This tutorial will show you how to create pages, components, and routes to help you understand the starter kit a little better.
+
+Before we get started, if you haven't cloned the project yet, follow the instructions in the React starter kit's [getting started instructions](https://github.com/kriasoft/react-starter-kit/blob/master/docs/getting-started.md), and start the server by running the following command:
+
+```bash
+$ npm start
+```
+
+Now, you should be able to navigate to [http://localhost:3000/](http://localhost:3000/) and see the default page. At the time of this writing, the index page looked like this:
+
+![React starter kit home page](http://i.imgur.com/R8j9io8.png)
+
+So, what do we need to do to create a new page, that displays the text **Hello, World!**? First, we need to add a route. In the `src/routes/index.js`, you will see a bunch of import statements at the top.
+
+```javascript
+
+// Child routes
+import home from './home';
+import contact from './contact';
+import login from './login';
+import register from './register';
+import content from './content';
+import error from './error';
+```
+
+As you can see from the above statements, pages are segmented into separate directories in the `src/routes/` directory. Each directory contains a minimum of three files (`index.js`, `<Component.scss>`, `<Component.js>`:
+
+
+```
+.
+..
+└── /src/
+│   └── /routes/                    # Page/screen components along with the routing information
+|   |   └── <component>             # Directory containing other files related to the component
+|   |   |   ├── index.js            # Exports the route and action for a component
+|   |   |   ├── <Component.scss>    # Contains the layout of the component
+|   |   |   └── <Component.js>      # Contains style information for the component
+```
+
+
+So, lets create a directory called `hello` to store our new code.
+
+```bash
+$ mkdir hello
+```
