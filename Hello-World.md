@@ -76,4 +76,18 @@ export default {
 };
 ```
 
-The `import` statements are pretty self explanatory, but if you want more information about this syntax, see the docs [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import). Also, the `action` function in the exported object is an example of shorthand property names, available in ECMAScript2015. You can read more about that [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer).
+The `import` statements are pretty self explanatory, but if you want more information about this syntax, see the docs [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import). Also, the `action` function in the exported object is an example of shorthand property names, available in [ECMAScript 2015](https://babeljs.io/docs/learn-es2015#enhanced-object-literals). In other words, this code:
+
+```javascript
+{
+    action: function action() {}
+}
+```
+
+is equivalent to:
+
+```javascript
+{
+    action() {}
+}
+```
