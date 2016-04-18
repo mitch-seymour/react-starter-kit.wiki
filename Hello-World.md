@@ -49,9 +49,11 @@ $ touch index.js Hello.js Hello.scss
 
 Now, we have the following directory structure in `src/routes`.
 
+```
 └── /src/
 │   └── /routes/
 |   |   └── hello
 |   |   |   ├── index.js
 |   |   |   ├── Hello.js
 |   |   |   └── Hello.scss
+```
