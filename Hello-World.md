@@ -57,3 +57,23 @@ Now, we have the following directory structure in `src/routes`.
 |   |   |   ├── Hello.js
 |   |   |   └── Hello.scss
 ```
+
+As mentioned above, `index.js` should export an object containing a path and an action. Add the following code to `index.js`.
+
+```javascript
+import React from 'react';
+import Hello from './Hello';
+
+export default {
+    
+    path: '/hello',
+    action() {
+        
+        return <Hello />
+        
+    },
+    
+};
+```
+
+The `import` statements are pretty self explanatory, but if you want more information about this syntax, see the docs [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import). Also, the `action` function in the exported object is an example of shorthand property names, available in ECMAScript2015. You can read more about that [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer).
