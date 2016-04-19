@@ -23,7 +23,7 @@ import content from './content';
 import error from './error';
 ```
 
-As you can see from the above statements, pages are segmented into separate directories in the `src/routes/` directory. Each directory contains a minimum of three files (`index.js`, `<Component.scss>`, `<Component.js>`:
+As you can see from the above statements, pages are segmented into separate directories in the `src/routes/` directory. Each directory contains a minimum of three files (`index.js`, `<Page.scss>`, `<Page.js>`:
 
 
 ```
@@ -31,10 +31,10 @@ As you can see from the above statements, pages are segmented into separate dire
 ..
 └── /src/
 │   └── /routes/                    # Page/screen components along with the routing information
-|   |   └── <component>             # Directory containing other files related to the component
-|   |   |   ├── index.js            # Exports the route and action for a component
-|   |   |   ├── <Component.js>      # Contains the layout of the component
-|   |   |   └── <Component.scss>      # Contains style information for the component
+|   |   └── <page>                  # Directory containing other files related to the page
+|   |   |   ├── index.js            # Exports the route and action for a page
+|   |   |   ├── <Page.js>           # Contains the layout of the page
+|   |   |   └── <Page.scss>         # Contains style information for the page
 ```
 
 
@@ -94,6 +94,7 @@ is equivalent to:
 Now, lets open up `Hello.js' and add the following code.
 
 ```javascript
+/* Hello.js*/
 import React from 'react';
 import withStyles from 'isomorphic-style-loader/lib/withStyles';
 import s from './Hello.scss';
@@ -103,7 +104,8 @@ function Hello(props, context) {
     return (
         <div className={s.root}>
           <div className={s.container}>
-            <h1>Hello, World</h1>
+            <h1 className={s.contentTitle}>Hello, World</h1>
+            <p>Example page!</p>
           </div>
         </div>
   );
@@ -114,3 +116,64 @@ export default withStyles(s)(Hello);
 ```
 
 The above code defines a function named `Hello`, which simply returns the structure of our component. The `withStyles` decorator allows us to import any css rules from our Sass file, `Hello.scss`, and apply these styles to our component. 
+
+Now, open `Hello.scss` and add the following style rules:
+
+```css
+/* Hello.scss */
+@import '../../components/variables.scss';
+
+.root {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 0 40px;
+  max-width: 380px;
+}
+
+.contentTitle {
+  color: steelblue;
+}
+```
+
+Now that we have the structure, styles, and export object defined for our new page, we simply need to add the route to the `src/routes/index.js` page. First, import the route (see the last import statement), and then in the export object, add the imported object into the `children` array.
+
+```javascript
+// Child routes
+import home from './home';
+import contact from './contact';
+import login from './login';
+import register from './register';
+import content from './content';
+import error from './error';
+import hello from './hello';
+
+export default {
+
+  path: '/',
+
+  children: [
+    home,
+    contact,
+    login,
+    register,
+    hello,    // new route!
+    content,
+    error,
+  ],
+
+  async action({ next, render, context }) {
+    const component = await next();
+    if (component === undefined) return component;
+    return render(
+      <App context={context}>{component}</App>
+    );
+  },
+
+};
+```
+
+Finally, you should be able to visit [http://localhost:3000/hello](http://localhost:3000/hello) and see your new page.
