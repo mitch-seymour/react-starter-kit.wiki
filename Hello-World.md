@@ -43,8 +43,7 @@ So, lets create a directory called `hello` to store our new code.
 ```bash
 $ cd src/routes
 $ mkdir hello
-$ cd hello
-$ touch index.js Hello.js Hello.scss
+$ cd hello && touch index.js Hello.js Hello.scss
 ```
 
 Now, we have the following directory structure in `src/routes`.
@@ -52,7 +51,7 @@ Now, we have the following directory structure in `src/routes`.
 ```
 └── /src/
 │   └── /routes/
-|   |   └── hello
+|   |   └── hello/
 |   |   |   ├── index.js
 |   |   |   ├── Hello.js
 |   |   |   └── Hello.scss
@@ -91,3 +90,27 @@ is equivalent to:
     action() {}
 }
 ```
+
+Now, lets open up `Hello.js' and add the following code.
+
+```javascript
+import React from 'react';
+import withStyles from 'isomorphic-style-loader/lib/withStyles';
+import s from './Hello.scss';
+
+function Hello(props, context) {
+
+    return (
+        <div className={s.root}>
+          <div className={s.container}>
+            <h1>Hello, World</h1>
+          </div>
+        </div>
+  );
+    
+}
+
+export default withStyles(s)(Hello);
+```
+
+The above code defines a function named `Hello`, which simply returns the structure of our component. The `withStyles` decorator allows us to import any css rules from our Sass file, `Hello.scss`, and apply these styles to our component. 
